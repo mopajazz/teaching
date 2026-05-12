@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Organic Chemistry // Molecular Glow Lab</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+	<style>
+		:root {
+			--bg-deep: #05070c;
+			--bg-panel: #0b1220;
+			--bg-elevated: #122033;
+			--bg-hover: #172a42;
+			--primary: #25f4d0;
+			--primary-dim: #128875;
+			--primary-bright: #7dffe9;
+			--accent-1: #9d6cff;
+			--accent-2: #b8ff4d;
+			--danger: #ff477e;
+			--success: #42ff9e;
+			--text: #e8fff9;
+			--text-dim: #a6c5c1;
+			--text-faint: #4f6d72;
+			--border: #1d3b4c;
+			--border-bright: #37d7c3;
+			--shadow: rgba(37, 244, 208, 0.24);
+			--shadow-soft: rgba(157, 108, 255, 0.16);
+			--black-alpha: rgba(0, 0, 0, 0.28);
+			--panel-alpha: rgba(11, 18, 32, 0.86);
+			--hover-alpha: rgba(37, 244, 208, 0.08);
+			--violet-alpha: rgba(157, 108, 255, 0.12);
+			--green-alpha: rgba(184, 255, 77, 0.12);
+			--danger-alpha: rgba(255, 71, 126, 0.12);
+			--success-alpha: rgba(66, 255, 158, 0.12);
+			--white-alpha: rgba(232, 255, 249, 0.08);
+			--font-display: "Exo 2", sans-serif;
+			--font-body: "Nunito", sans-serif;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html,
+		body {
+			margin: 0;
+			height: 100%;
+			overflow: hidden;
+			background: var(--bg-deep);
+			color: var(--text);
+			font-family: var(--font-body);
+		}
+
+		body::before {
+			content: "";
+			position: fixed;
+			inset: 0;
+			pointer-events: none;
+			background:
+				linear-gradient(var(--white-alpha) 1px, transparent 1px),
+				linear-gradient(90deg, var(--white-alpha) 1px, transparent 1px);
+			background-size: 24px 24px;
+			opacity: 0.48;
+			z-index: 0;
+		}
+
+		body::after {
+			content: "";
+			position: fixed;
+			inset: 0;
+			pointer-events: none;
+			background:
+				radial-gradient(ellipse at 30% 30%, var(--hover-alpha) 0%, transparent 38%),
+				radial-gradient(ellipse at 75% 62%, var(--violet-alpha) 0%, transparent 42%),
+				radial-gradient(ellipse at center, transparent 36%, var(--black-alpha) 100%);
+			z-index: 1;
+		}
+
+		.grain {
+			position: fixed;
+			inset: 0;
+			pointer-events: none;
+			z-index: 2;
+			opacity: 0.035;
+			background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+		}
+
+		.app {
+			position: relative;
+			z-index: 3;
+			display: grid;
+			grid-template-rows: auto 1fr;
+			height: 100vh;
+			overflow: hidden;
+		}
+
+		header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+			padding: 18px 24px;
+			border-bottom: 1px solid var(--border);
+			background: linear-gradient(90deg, var(--panel-alpha), var(--bg-deep));
+			box-shadow: 0 0 35px var(--shadow-soft);
+		}
+
+		.brand {
+			display: flex;
+			align-items: baseline;
+			gap: 16px;
+			min-width: 0;
+		}
+
+		.logo {
+			font-family: var(--font-display);
+			font-size: clamp(1.6rem, 3vw, 2.55rem);
+			font-weight: 800;
+			letter-spacing: 0.04em;
+			color: var(--primary);
+			text-shadow: 0 0 16px var(--shadow), 0 0 36px var(--shadow-soft);
+			white-space: nowrap;
+		}
+
+		.subtitle {
+			color: var(--text-dim);
+			font-size: 0.92rem;
+			letter-spacing: 0.09em;
+			text-transform: uppercase;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.cursor {
+			color: var(--accent-2);
+			animation: blink 1.15s steps(2, end) infinite;
+		}
+
+		@keyframes blink {
+			50% { opacity: 0; }
+		}
+
+		.tabs {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+			justify-content: flex-end;
+		}
+
+		button {
+			font-family: var(--font-body);
+			color: var(--text);
+			border: 1px solid var(--border);
+			background: var(--bg-panel);
+			border-radius: 999px;
+			padding: 9px 14px;
+			font-weight: 800;
+			letter-spacing: 0.04em;
+			cursor: pointer;
+			transition: all 0.15s;
+		}
+
+		button:hover {
+			border-color: var(--border-bright);
+			color: var(--primary-bright);
+			background: var(--bg-hover);
+			transform: translateY(-1px);
+		}
+
+		button.active,
+		button.primary {
+			background: linear-gradient(135deg, var(--primary-dim), var(--primary));
+			border-color: var(--primary-bright);
+			color: var(--bg-deep);
+			box-shadow: 0 0 18px var(--shadow);
+		}
+
+		button.success {
+			background: var(--success-alpha);
+			border-color: var(--success);
+			color: var(--success);
+		}
+
+		button.danger {
+			background: var(--danger-alpha);
+			border-color: var(--danger);
+			color: var(--danger);
+		}
+
+		main {
+			display: grid;
+			grid-template-columns: 330px 1fr;
+			overflow: hidden;
+			min-height: 0;
+		}
+
+		aside {
+			display: flex;
+			flex-direction: column;
+			min-height: 0;
+			border-right: 1px solid var(--border);
+			background: linear-gradient(180deg, var(--panel-alpha), var(--bg-deep));
+		}
+
+		.search-wrap {
+			padding: 18px;
+			border-bottom: 1px solid var(--border);
+		}
+
+		.search-label {
+			color: var(--accent-2);
+			font-family: var(--font-display);
+			font-weight: 800;
+			margin-bottom: 8px;
+			letter-spacing: 0.08em;
+		}
+
+		.search-row {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			border: 1px solid var(--border);
+			border-radius: 14px;
+			padding: 10px 12px;
+			background: var(--bg-panel);
+		}
+
+		.search-row span {
+			color: var(--primary);
+			font-weight: 900;
+		}
+
+		#search {
+			width: 100%;
+			border: 0;
+			outline: 0;
+			background: transparent;
+			color: var(--text);
+			font-family: var(--font-body);
+			font-size: 0.98rem;
+		}
+
+		#search::placeholder {
+			color: var(--text-faint);
+		}
+
+		.item-list {
+			overflow: auto;
+			padding: 12px 10px 24px;
+		}
+
+		.category {
+			color: var(--accent-1);
+			font-size: 0.75rem;
+			font-weight: 900;
+			text-transform: uppercase;
+			letter-spacing: 0.14em;
+			padding: 16px 10px 7px;
+		}
+
+		.item {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			padding: 10px 10px 10px 28px;
+			margin: 4px 0;
+			border-left: 2px solid transparent;
+			border-radius: 10px;
+			cursor: pointer;
+			transition: all 0.15s;
+			color: var(--text-dim);
+		}
+
+		.item::before {
+			content: "⌬";
+			position: absolute;
+			left: 9px;
+			color: var(--primary-dim);
+			font-weight: 900;
+		}
+
+		.item:hover {
+			background: var(--hover-alpha);
+			color: var(--text);
+		}
+
+		.item.active {
+			background: var(--bg-elevated);
+			border-left-color: var(--primary);
+			color: var(--primary-bright);
+		}
+
+		.item-name {
+			font-weight: 800;
+			min-width: 0;
+		}
+
+		.tag {
+			color: var(--text-faint);
+			border: 1px solid var(--border);
+			border-radius: 999px;
+			padding: 2px 7px;
+			font-size: 0.68rem;
+			font-weight: 900;
+			letter-spacing: 0.08em;
+			flex: 0 0 auto;
+		}
+
+		.content {
+			position: relative;
+			min-width: 0;
+			min-height: 0;
+			overflow: hidden;
+		}
+
+		.panel {
+			display: none;
+			height: 100%;
+			overflow: auto;
+			padding: 28px;
+		}
+
+		.panel.active {
+			display: block;
+		}
+
+		.welcome-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 14px;
+			margin-top: 24px;
+		}
+
+		.welcome-card {
+			border: 1px solid var(--border);
+			background: var(--panel-alpha);
+			border-radius: 18px;
+			padding: 18px;
+			box-shadow: 0 0 24px var(--shadow-soft);
+		}
+
+		.welcome-card strong {
+			color: var(--primary-bright);
+		}
+
+		.ref-card {
+			max-width: 980px;
+			margin: 0 auto;
+		}
+
+		.ref-name {
+			margin: 0;
+			font-family: var(--font-display);
+			font-size: clamp(2.2rem, 5vw, 4.6rem);
+			line-height: 0.95;
+			color: var(--primary);
+			text-shadow: 0 0 18px var(--shadow);
+			animation: glowPulse 4s ease-in-out infinite;
+		}
+
+		@keyframes glowPulse {
+			50% { text-shadow: 0 0 28px var(--shadow), 0 0 44px var(--shadow-soft); }
+		}
+
+		.ref-tagline {
+			margin: 12px 0 14px;
+			color: var(--text-dim);
+			font-size: 1.15rem;
+		}
+
+		.ref-badge {
+			display: inline-block;
+			border: 1px solid var(--accent-2);
+			color: var(--accent-2);
+			border-radius: 999px;
+			padding: 5px 12px;
+			font-weight: 900;
+			letter-spacing: 0.08em;
+			margin-bottom: 22px;
+			background: var(--green-alpha);
+		}
+
+		h3 {
+			color: var(--accent-1);
+			font-family: var(--font-display);
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			margin: 24px 0 10px;
+		}
+
+		.ref-description,
+		.examples,
+		.switches {
+			color: var(--text);
+			line-height: 1.68;
+			font-size: 1.04rem;
+		}
+
+		.syntax-box {
+			white-space: pre-wrap;
+			border: 1px solid var(--primary-dim);
+			border-radius: 16px;
+			padding: 16px;
+			background: linear-gradient(135deg, var(--bg-panel), var(--hover-alpha));
+			color: var(--primary-bright);
+			font-family: var(--font-display);
+			box-shadow: inset 0 0 20px var(--black-alpha);
+		}
+
+		.switches {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 10px;
+		}
+
+		.switch {
+			border: 1px solid var(--border);
+			background: var(--panel-alpha);
+			border-radius: 14px;
+			padding: 12px;
+		}
+
+		.switch b {
+			color: var(--accent-2);
+		}
+
+		.example {
+			border-left: 3px solid var(--primary);
+			padding: 9px 0 9px 13px;
+			margin: 8px 0;
+			background: var(--hover-alpha);
+			border-radius: 0 12px 12px 0;
+		}
+
+		.example code {
+			display: block;
+			color: var(--primary-bright);
+			font-family: var(--font-display);
+			margin-bottom: 3px;
+		}
+
+		.tip,
+		.warn {
+			margin-top: 16px;
+			border-radius: 16px;
+			padding: 14px 16px;
+			line-height: 1.55;
+		}
+
+		.tip {
+			border: 1px solid var(--accent-2);
+			background: var(--green-alpha);
+		}
+
+		.tip b {
+			color: var(--accent-2);
+		}
+
+		.warn {
+			border: 1px solid var(--danger);
+			background: var(--danger-alpha);
+		}
+
+		.warn b {
+			color: var(--danger);
+		}
+
+		.lab {
+			display: grid;
+			grid-template-rows: auto 1fr auto;
+			height: calc(100vh - 118px);
+			max-width: 1050px;
+			margin: 0 auto;
+			border: 1px solid var(--border-bright);
+			border-radius: 22px;
+			overflow: hidden;
+			background: var(--panel-alpha);
+			box-shadow: 0 0 32px var(--shadow-soft);
+		}
+
+		.lab-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 13px 16px;
+			border-bottom: 1px solid var(--border);
+			background: var(--bg-elevated);
+		}
+
+		.lab-title {
+			font-family: var(--font-display);
+			font-weight: 900;
+			color: var(--primary-bright);
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+		}
+
+		.pulse {
+			display: inline-block;
+			width: 9px;
+			height: 9px;
+			margin-right: 9px;
+			border-radius: 50%;
+			background: var(--success);
+			box-shadow: 0 0 12px var(--success);
+			animation: pulse 1.8s ease-in-out infinite;
+		}
+
+		@keyframes pulse {
+			50% { opacity: 0.4; transform: scale(0.82); }
+		}
+
+		.output {
+			overflow: auto;
+			padding: 18px;
+			font-family: var(--font-display);
+			line-height: 1.55;
+		}
+
+		.line {
+			margin: 6px 0;
+			white-space: pre-wrap;
+		}
+
+		.cmd { color: var(--primary); }
+		.out { color: var(--text); }
+		.info { color: var(--success); }
+		.err { color: var(--danger); }
+		.hint { color: var(--text-faint); }
+
+		.input-line {
+			display: flex;
+			align-items: center;
+			gap: 9px;
+			padding: 14px 16px;
+			border-top: 1px solid var(--border);
+			background: var(--bg-panel);
+			font-family: var(--font-display);
+		}
+
+		.prompt {
+			color: var(--accent-2);
+			font-weight: 900;
+		}
+
+		#labInput {
+			flex: 1;
+			border: 0;
+			outline: 0;
+			background: transparent;
+			color: var(--text);
+			font-family: var(--font-display);
+			font-size: 1rem;
+		}
+
+		.drill-wrap {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 100%;
+		}
+
+		.drill-box {
+			width: min(740px, 100%);
+		}
+
+		.scorebar {
+			display: flex;
+			justify-content: space-between;
+			color: var(--text-dim);
+			font-weight: 900;
+			margin-bottom: 12px;
+		}
+
+		.scorebar .good { color: var(--success); }
+		.scorebar .bad { color: var(--danger); }
+
+		.drill-card {
+			position: relative;
+			border: 1px solid var(--border-bright);
+			border-radius: 24px;
+			padding: 34px;
+			background:
+				linear-gradient(135deg, var(--panel-alpha), var(--bg-elevated));
+			box-shadow: 0 0 40px var(--shadow-soft);
+			min-height: 330px;
+		}
+
+		.drill-card::before,
+		.drill-card::after {
+			content: "";
+			position: absolute;
+			width: 44px;
+			height: 44px;
+			border-color: var(--primary);
+			border-style: solid;
+		}
+
+		.drill-card::before {
+			top: 16px;
+			left: 16px;
+			border-width: 3px 0 0 3px;
+		}
+
+		.drill-card::after {
+			right: 16px;
+			bottom: 16px;
+			border-width: 0 3px 3px 0;
+		}
+
+		.drill-cat {
+			color: var(--accent-1);
+			text-transform: uppercase;
+			letter-spacing: 0.14em;
+			font-weight: 900;
+			font-size: 0.78rem;
+		}
+
+		.question {
+			margin: 22px 0;
+			font-size: 1.35rem;
+			line-height: 1.45;
+			font-weight: 800;
+		}
+
+		.answer {
+			display: none;
+			font-family: var(--font-display);
+			color: var(--primary);
+			font-size: 2.4rem;
+			font-weight: 900;
+			text-shadow: 0 0 16px var(--shadow);
+		}
+
+		.explanation {
+			display: none;
+			margin-top: 12px;
+			color: var(--text-dim);
+			line-height: 1.6;
+		}
+
+		.drill-actions {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+			margin-top: 20px;
+		}
+
+		::-webkit-scrollbar {
+			width: 10px;
+			height: 10px;
+		}
+
+		::-webkit-scrollbar-track {
+			background: var(--bg-deep);
+		}
+
+		::-webkit-scrollbar-thumb {
+			background: var(--primary-dim);
+			border-radius: 999px;
+			border: 2px solid var(--bg-deep);
+		}
+
+		::-webkit-scrollbar-thumb:hover {
+			background: var(--border-bright);
+		}
+
+		@media (max-width: 900px) {
+			header {
+				align-items: flex-start;
+				flex-direction: column;
+			}
+
+			main {
+				grid-template-columns: 240px 1fr;
+			}
+
+			.panel {
+				padding: 18px;
+			}
+
+			.welcome-grid,
+			.switches {
+				grid-template-columns: 1fr;
+			}
+
+			.logo {
+				white-space: normal;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="grain"></div>
+	<div class="app">
+		<header>
+			<div class="brand">
+				<div class="logo">⌬ Molecular Glow Lab</div>
+				<div class="subtitle">Organic Chemistry reaction reference <span class="cursor">▮</span></div>
+			</div>
+			<nav class="tabs" aria-label="Mode tabs">
+				<button class="tab active" data-panel="reference">Reference</button>
+				<button class="tab" data-panel="interactive">Lab Bench</button>
+				<button class="tab" data-panel="drill">Drill</button>
+			</nav>
+		</header>
+
+		<main>
+			<aside>
+				<div class="search-wrap">
+					<div class="search-label">⚗ Study Catalog</div>
+					<div class="search-row">
+						<span>⌬</span>
+						<input id="search" type="search" placeholder="search reactions..." autocomplete="off" />
+					</div>
+				</div>
+				<div class="item-list" id="itemList"></div>
+			</aside>
+
+			<section class="content">
+				<div class="panel active" id="panel-reference">
+					<div class="ref-card" id="reference"></div>
+				</div>
+
+				<div class="panel" id="panel-interactive">
+					<div class="lab" id="labPanel">
+						<div class="lab-head">
+							<div class="lab-title"><span class="pulse"></span>Lab Bench // Reaction Simulator</div>
+							<button id="clearLab">Clear</button>
+						</div>
+						<div class="output" id="output"></div>
+						<div class="input-line">
+							<span class="prompt">⚗&gt;</span>
+							<input id="labInput" autocomplete="off" spellcheck="false" aria-label="Lab Bench input" />
+						</div>
+					</div>
+				</div>
+
+				<div class="panel" id="panel-drill">
+					<div class="drill-wrap">
+						<div class="drill-box">
+							<div class="scorebar">
+								<span id="progress">Card 1 / 18</span>
+								<span><span class="good" id="correct">0 correct</span> · <span class="bad" id="missed">0 missed</span></span>
+							</div>
+							<div class="drill-card" id="drillCard">
+								<div class="drill-cat" id="drillCat"></div>
+								<div class="question" id="drillQ"></div>
+								<div class="answer" id="drillA"></div>
+								<div class="explanation" id="drillE"></div>
+								<div class="drill-actions" id="drillActions">
+									<button class="primary" id="revealBtn">Reveal</button>
+									<button class="success" id="gotBtn" style="display:none;">Got It</button>
+									<button class="danger" id="missBtn" style="display:none;">Missed It</button>
+									<button id="restartBtn">Restart</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<script>
+		const entries = [
+			{
+				id: "sn2",
+				name: "SN2 Substitution",
+				category: "Mechanisms",
+				tag: "SUB",
+				tagline: "A one-step backside attack that inverts stereochemistry.",
+				description: "SN2 is a concerted nucleophilic substitution mechanism in which bond formation and bond breaking happen at the same time. It is fastest with methyl and primary substrates because the nucleophile must approach the electrophilic carbon from the backside. The reaction rate depends on both the substrate and the nucleophile.",
+				syntax: "⚗ Nu:⁻ + R-LG → R-Nu + LG⁻\nRate = k[substrate][nucleophile]\nStereochemical result: inversion of configuration",
+				switches: [
+					{ flag: "substrate", desc: "Methyl and primary halides are best; tertiary substrates are usually too crowded." },
+					{ flag: "nucleophile", desc: "Strong, unhindered nucleophiles accelerate backside attack." },
+					{ flag: "solvent", desc: "Polar aprotic solvents such as DMSO, DMF, and acetone favor SN2." }
+				],
+				examples: [
+					{ cmd: "CH3CH2Br + HO⁻ → CH3CH2OH + Br⁻", desc: "Hydroxide displaces bromide on a primary alkyl halide." },
+					{ cmd: "(R)-2-bromobutane + CN⁻ → inverted nitrile", desc: "The stereocenter inverts because attack occurs from the backside." }
+				],
+				tip: "Look for a strong nucleophile, a good leaving group, and a primary or methyl substrate.",
+				warn: "A tertiary substrate with a strong base usually gives E2, not SN2.",
+				answer: "SN2",
+				drillQ: "A primary alkyl bromide reacts with sodium cyanide in DMSO to give a nitrile with inversion at the reacting carbon. Which mechanism is operating?",
+				drillE: "SN2 is identified by concerted backside attack, bimolecular rate law, and inversion of stereochemistry."
+			},
+			{
+				id: "sn1",
+				name: "SN1 Substitution",
+				category: "Mechanisms",
+				tag: "SUB",
+				tagline: "A two-step substitution through a planar carbocation.",
+				description: "SN1 substitution begins with departure of a leaving group to form a carbocation, followed by nucleophilic attack. Because the carbocation is planar, attack can occur from either face, often producing racemization when a stereocenter is involved. The rate depends only on the substrate concentration.",
+				syntax: "⚗ R-LG → R⁺ + LG⁻\nR⁺ + Nu: → R-Nu\nRate = k[substrate]",
+				switches: [
+					{ flag: "carbocation", desc: "Tertiary, benzylic, and allylic carbocations are stabilized and favor SN1." },
+					{ flag: "solvent", desc: "Polar protic solvents stabilize ions and help leaving group departure." },
+					{ flag: "nucleophile", desc: "Weak neutral nucleophiles can work because they attack after ionization." }
+				],
+				examples: [
+					{ cmd: "tert-butyl chloride + H2O → tert-butanol", desc: "Water substitutes after formation of a stable tertiary carbocation." },
+					{ cmd: "benzylic bromide + methanol → benzyl methyl ether", desc: "The benzylic carbocation is resonance stabilized." }
+				],
+				tip: "SN1 and E1 often compete because both begin with carbocation formation.",
+				warn: "Rearrangements are possible whenever a more stable carbocation can form by hydride or alkyl shift.",
+				answer: "SN1",
+				drillQ: "A tertiary alkyl chloride reacts slowly with methanol, and the rate is unaffected by adding more methanol. Which mechanism best explains the reaction?",
+				drillE: "SN1 has a unimolecular rate-determining ionization step and is favored by tertiary carbocation stability."
+			},
+			{
+				id: "e2",
+				name: "E2 Elimination",
+				category: "Mechanisms",
+				tag: "ELIM",
+				tagline: "A single-step elimination requiring anti-periplanar geometry.",
+				description: "E2 elimination occurs when a strong base removes a beta hydrogen while the leaving group departs simultaneously. The beta hydrogen and leaving group must be anti-periplanar for proper orbital overlap. E2 often competes with SN2, especially when the reagent is a strong base.",
+				syntax: "⚗ Base:⁻ + H-C-C-LG → C=C + HB + LG⁻\nRate = k[substrate][base]\nGeometry: beta H anti-periplanar to LG",
+				switches: [
+					{ flag: "base", desc: "Strong bases such as alkoxides, hydroxide, and DBN/DBU promote E2." },
+					{ flag: "Zaitsev", desc: "Small bases usually favor the more substituted alkene." },
+					{ flag: "Hofmann", desc: "Bulky bases often favor the less substituted alkene." }
+				],
+				examples: [
+					{ cmd: "2-bromobutane + NaOEt → but-2-ene major", desc: "A small base gives the more substituted Zaitsev alkene." },
+					{ cmd: "2-bromobutane + t-BuOK → but-1-ene increased", desc: "A bulky base has difficulty reaching hindered beta hydrogens." }
+				],
+				tip: "In cyclohexanes, the leaving group and beta hydrogen must both be axial and anti.",
+				warn: "Do not choose E2 if the reagent is a weak base and the substrate forms a stable carbocation; E1/SN1 may dominate.",
+				answer: "E2",
+				drillQ: "A secondary alkyl bromide reacts with potassium tert-butoxide to form mostly the less substituted alkene. What mechanism is most likely?",
+				drillE: "E2 uses a strong base and occurs in one step; bulky bases favor Hofmann elimination products."
+			},
+			{
+				id: "e1",
+				name: "E1 Elimination",
+				category: "Mechanisms",
+				tag: "ELIM",
+				tagline: "A carbocation elimination favored by heat and weak bases.",
+				description: "E1 elimination proceeds by leaving group departure to form a carbocation, followed by deprotonation to produce an alkene. It is favored by tertiary substrates, polar protic solvents, and heat. Because the intermediate is a carbocation, rearrangements can occur.",
+				syntax: "⚗ R-LG → R⁺ + LG⁻\nR⁺ → alkene + H⁺\nRate = k[substrate]",
+				switches: [
+					{ flag: "heat", desc: "Higher temperature favors elimination over substitution." },
+					{ flag: "carbocation", desc: "More substituted carbocations form more readily." },
+					{ flag: "alkene", desc: "The more substituted Zaitsev alkene is often the major product." }
+				],
+				examples: [
+					{ cmd: "tert-butanol + H2SO4, heat → isobutylene", desc: "Acidic dehydration of a tertiary alcohol proceeds through a carbocation." },
+					{ cmd: "2-methyl-2-bromobutane + ethanol, heat → 2-methyl-2-butene", desc: "Solvolysis conditions plus heat favor E1." }
+				],
+				tip: "If the problem says heat with a tertiary substrate and weak base, think E1.",
+				warn: "E1 is rarely useful with primary substrates because primary carbocations are too unstable.",
+				answer: "E1",
+				drillQ: "A tertiary alcohol is heated in sulfuric acid to produce the most substituted alkene. Which mechanism accounts for the reaction?",
+				drillE: "E1 dehydration forms a carbocation and then loses a proton to produce the Zaitsev alkene."
+			},
+			{
+				id: "alkene-halogenation",
+				name: "Alkene Halogenation",
+				category: "Reactions",
+				tag: "ADD",
+				tagline: "Anti addition of X2 across a carbon-carbon double bond.",
+				description: "Alkenes react with bromine or chlorine to form vicinal dihalides. The reaction proceeds through a bridged halonium ion intermediate, which prevents free rotation and forces backside attack by halide. The result is anti addition across the double bond.",
+				syntax: "⚗ alkene + Br2 or Cl2 → vicinal dihalide\nIntermediate: cyclic halonium ion\nStereochemistry: anti addition",
+				switches: [
+					{ flag: "Br2", desc: "Common reagent for forming dibromides and testing alkene unsaturation." },
+					{ flag: "halonium", desc: "A bridged intermediate explains anti stereochemistry." },
+					{ flag: "solvent", desc: "In water or alcohol, halohydrins or haloethers can form instead." }
+				],
+				examples: [
+					{ cmd: "cyclohexene + Br2 → trans-1,2-dibromocyclohexane", desc: "Anti addition gives a trans relationship on a ring." },
+					{ cmd: "propene + Br2/H2O → bromohydrin", desc: "Water attacks the more substituted carbon of the bromonium ion." }
+				],
+				tip: "A disappearing reddish-brown bromine color is a classic qualitative test for alkenes.",
+				warn: "Do not draw a free carbocation for simple halogenation; the halonium bridge controls the outcome.",
+				answer: "Alkene Halogenation",
+				drillQ: "An alkene reacts with Br2 in an inert solvent to give a trans vicinal dibromide. What intermediate explains the stereochemical result?",
+				drillE: "A cyclic bromonium ion forces backside attack, producing anti addition."
+			},
+			{
+				id: "hydroboration-oxidation",
+				name: "Hydroboration-Oxidation",
+				category: "Reactions",
+				tag: "ADD",
+				tagline: "Anti-Markovnikov hydration with syn stereochemistry.",
+				description: "Hydroboration-oxidation converts alkenes to alcohols with water effectively adding across the double bond. Boron attaches to the less substituted carbon because steric effects dominate the concerted hydroboration step. Oxidation replaces boron with hydroxyl while retaining configuration.",
+				syntax: "⚗ alkene → 1) BH3·THF  2) H2O2, OH⁻ → alcohol\nRegiochemistry: anti-Markovnikov\nStereochemistry: syn addition",
+				switches: [
+					{ flag: "BH3·THF", desc: "Adds H and BH2 across the double bond in one concerted step." },
+					{ flag: "H2O2/OH⁻", desc: "Oxidizes the C-B bond to a C-OH bond." },
+					{ flag: "anti-Markovnikov", desc: "OH ends up on the less substituted alkene carbon." }
+				],
+				examples: [
+					{ cmd: "1-methylcyclohexene → trans? no: syn alcohol product", desc: "H and OH add to the same face overall." },
+					{ cmd: "1-hexene → 1-hexanol", desc: "Terminal alkenes give primary alcohols." }
+				],
+				tip: "This is the go-to reagent set when you need anti-Markovnikov alcohol formation without rearrangement.",
+				warn: "Do not confuse with oxymercuration-demercuration, which gives Markovnikov hydration.",
+				answer: "Hydroboration-Oxidation",
+				drillQ: "Which alkene hydration method places OH on the less substituted carbon and avoids carbocation rearrangements?",
+				drillE: "Hydroboration-oxidation is anti-Markovnikov, syn, and concerted, so rearrangements do not occur."
+			},
+			{
+				id: "oxymercuration",
+				name: "Oxymercuration-Demercuration",
+				category: "Reactions",
+				tag: "ADD",
+				tagline: "Markovnikov hydration without carbocation rearrangement.",
+				description: "Oxymercuration-demercuration adds water across an alkene to give a Markovnikov alcohol. The reaction proceeds through a bridged mercurinium ion rather than a free carbocation, so rearrangements are avoided. Demercuration replaces mercury with hydrogen.",
+				syntax: "⚗ alkene → 1) Hg(OAc)2, H2O  2) NaBH4 → Markovnikov alcohol",
+				switches: [
+					{ flag: "Hg(OAc)2", desc: "Creates a bridged mercurinium ion activated toward water attack." },
+					{ flag: "NaBH4", desc: "Replaces the mercury group with hydrogen." },
+					{ flag: "Markovnikov", desc: "OH appears at the more substituted alkene carbon." }
+				],
+				examples: [
+					{ cmd: "propene → 2-propanol", desc: "The OH group goes to the more substituted carbon." },
+					{ cmd: "3,3-dimethyl-1-butene → Markovnikov alcohol no shift", desc: "No carbocation means no rearranged skeleton." }
+				],
+				tip: "Use this when acid-catalyzed hydration would rearrange.",
+				warn: "Mercury reagents are toxic in real laboratories; exam problems focus on selectivity, not safety handling.",
+				answer: "Oxymercuration-Demercuration",
+				drillQ: "An alkene is converted to a Markovnikov alcohol, but no hydride shift occurs even though a rearrangement would be possible. Which reagent set fits?",
+				drillE: "Oxymercuration-demercuration gives Markovnikov hydration through a bridged mercurinium ion instead of a free carbocation."
+			},
+			{
+				id: "ozonolysis",
+				name: "Ozonolysis",
+				category: "Reactions",
+				tag: "OX",
+				tagline: "Oxidative cleavage that maps an alkene into carbonyl fragments.",
+				description: "Ozonolysis cleaves carbon-carbon double bonds and converts each alkene carbon into a carbonyl carbon. Reductive workup gives aldehydes or ketones, while oxidative workup can further oxidize aldehydes to carboxylic acids. It is a powerful way to determine alkene structure from products.",
+				syntax: "⚗ alkene → 1) O3  2) Me2S or Zn/H2O → aldehydes/ketones\nOxidative workup: H2O2 may give acids",
+				switches: [
+					{ flag: "O3", desc: "Breaks the pi and sigma bonds of the alkene." },
+					{ flag: "Me2S", desc: "Reductive workup preserves aldehydes." },
+					{ flag: "H2O2", desc: "Oxidative workup converts aldehydes to carboxylic acids." }
+				],
+				examples: [
+					{ cmd: "2-butene → 2 acetaldehyde", desc: "Each alkene carbon becomes an aldehyde carbonyl." },
+					{ cmd: "1-methylcyclohexene → one keto-aldehyde chain", desc: "Cleaving a ring opens it into a single dicarbonyl chain." }
+				],
+				tip: "To solve structure problems, mentally replace C=C with two C=O bonds.",
+				warn: "Track hydrogens on alkene carbons; they determine aldehyde versus ketone products.",
+				answer: "Ozonolysis",
+				drillQ: "A reaction cleaves an alkene into two carbonyl compounds after O3 and dimethyl sulfide. What reaction is this?",
+				drillE: "Ozonolysis cuts the alkene and transforms each alkene carbon into a carbonyl."
+			},
+			{
+				id: "diels-alder",
+				name: "Diels-Alder Reaction",
+				category: "Synthesis",
+				tag: "PERI",
+				tagline: "A concerted cycloaddition that builds six-membered rings.",
+				description: "The Diels-Alder reaction combines a conjugated diene and a dienophile to form a cyclohexene. It is concerted, stereospecific, and forms two new sigma bonds in one step. Electron-rich dienes and electron-poor dienophiles usually react fastest.",
+				syntax: "⚗ conjugated diene + dienophile → cyclohexene\n[4+2] cycloaddition\nDiene must adopt s-cis conformation",
+				switches: [
+					{ flag: "diene", desc: "Must be conjugated and able to become s-cis." },
+					{ flag: "dienophile", desc: "Often activated by electron-withdrawing groups such as carbonyls or nitriles." },
+					{ flag: "endo", desc: "Endo products are often favored kinetically when electron-withdrawing groups are present." }
+				],
+				examples: [
+					{ cmd: "1,3-butadiene + maleic anhydride → cyclohexene adduct", desc: "A classic activated dienophile reaction." },
+					{ cmd: "cyclopentadiene + methyl acrylate → norbornene derivative", desc: "The endo adduct is commonly major." }
+				],
+				tip: "Preserved stereochemistry on the dienophile is a major clue for Diels-Alder.",
+				warn: "A diene locked in s-trans geometry will not react efficiently.",
+				answer: "Diels-Alder",
+				drillQ: "A conjugated diene and an electron-poor alkene form a cyclohexene ring in a single stereospecific step. What named reaction occurred?",
+				drillE: "Diels-Alder is a concerted [4+2] cycloaddition that creates a six-membered ring."
+			},
+			{
+				id: "aldol",
+				name: "Aldol Reaction",
+				category: "Synthesis",
+				tag: "C-C",
+				tagline: "Enolate addition that forms a beta-hydroxy carbonyl.",
+				description: "The aldol reaction forms a carbon-carbon bond between an enolate and an aldehyde or ketone. The initial product is a beta-hydroxy aldehyde or ketone, and heating or acid/base conditions can dehydrate it to an alpha,beta-unsaturated carbonyl. Aldol logic is central to carbonyl synthesis.",
+				syntax: "⚗ carbonyl with alpha H + aldehyde/ketone → beta-hydroxy carbonyl\nHeat → alpha,beta-unsaturated carbonyl",
+				switches: [
+					{ flag: "alpha H", desc: "A carbonyl compound must have an alpha hydrogen to form an enolate." },
+					{ flag: "enolate", desc: "The nucleophilic alpha carbon attacks another carbonyl carbon." },
+					{ flag: "dehydration", desc: "Loss of water produces conjugated enones or enals." }
+				],
+				examples: [
+					{ cmd: "acetaldehyde + NaOH → 3-hydroxybutanal", desc: "Self-aldol addition of acetaldehyde." },
+					{ cmd: "acetone + benzaldehyde → benzalacetone", desc: "Crossed aldol works well when one partner lacks alpha hydrogens." }
+				],
+				tip: "Retrosynthetically, break the bond between alpha and beta carbons of the carbonyl product.",
+				warn: "Mixed aldols can give mixtures unless one partner has no alpha hydrogens or conditions control enolate formation.",
+				answer: "Aldol Reaction",
+				drillQ: "A ketone enolate attacks an aldehyde to form a beta-hydroxy ketone that can dehydrate to an enone. Which reaction is this?",
+				drillE: "Aldol reactions form C-C bonds through enolate addition to carbonyls."
+			},
+			{
+				id: "grignard",
+				name: "Grignard Addition",
+				category: "Synthesis",
+				tag: "C-C",
+				tagline: "Organomagnesium reagents turn carbonyls into alcohols.",
+				description: "Grignard reagents behave like carbanions and attack electrophilic carbonyl carbons. After acidic workup, formaldehyde gives primary alcohols, aldehydes give secondary alcohols, and ketones give tertiary alcohols. The reagent is destroyed by water, alcohols, and other acidic protons.",
+				syntax: "⚗ R-MgX + carbonyl → alkoxide\nThen H3O⁺ → alcohol\nRequires dry ether conditions",
+				switches: [
+					{ flag: "R-MgX", desc: "Acts as a strong nucleophile and strong base." },
+					{ flag: "carbonyl", desc: "Aldehydes and ketones are common electrophiles." },
+					{ flag: "acid workup", desc: "Protonates the alkoxide to give the final alcohol." }
+				],
+				examples: [
+					{ cmd: "CH3MgBr + formaldehyde → ethanol after workup", desc: "Formaldehyde gives a primary alcohol with one extra carbon." },
+					{ cmd: "PhMgBr + cyclohexanone → tertiary alcohol", desc: "Phenyl adds to the ketone carbonyl." }
+				],
+				tip: "Count carbons: the Grignard R group becomes bonded to the former carbonyl carbon.",
+				warn: "Do not use Grignard reagents with molecules containing OH, NH, SH, or CO2H unless protected.",
+				answer: "Grignard Addition",
+				drillQ: "A reagent RMgBr adds to cyclohexanone, then acid workup gives a tertiary alcohol. What class of reagent was used?",
+				drillE: "Grignard reagents are organomagnesium nucleophiles that add carbon groups to carbonyls."
+			},
+			{
+				id: "wittig",
+				name: "Wittig Reaction",
+				category: "Synthesis",
+				tag: "C=C",
+				tagline: "A carbonyl-to-alkene conversion using phosphorus ylides.",
+				description: "The Wittig reaction converts aldehydes or ketones into alkenes by reaction with a phosphorus ylide. It is especially useful because the carbonyl oxygen is replaced by the carbon fragment of the ylide. Triphenylphosphine oxide is formed as a strong thermodynamic driving force.",
+				syntax: "⚗ aldehyde/ketone + Ph3P=CR2 → alkene + Ph3P=O",
+				switches: [
+					{ flag: "ylide", desc: "A neutral molecule with adjacent positive phosphorus and negative carbon character." },
+					{ flag: "carbonyl", desc: "Aldehydes and ketones are the usual substrates." },
+					{ flag: "alkene geometry", desc: "Stabilized and unstabilized ylides can differ in E/Z selectivity." }
+				],
+				examples: [
+					{ cmd: "benzaldehyde + Ph3P=CH2 → styrene", desc: "The carbonyl carbon becomes one alkene carbon." },
+					{ cmd: "cyclohexanone + Ph3P=CHCH3 → ethylidene cyclohexane", desc: "The ylide supplies the alkene substituent." }
+				],
+				tip: "Retrosynthetically, cut the C=C and turn one side back into a carbonyl.",
+				warn: "Wittig does not work on carboxylic acid derivatives the same way it works on aldehydes and ketones.",
+				answer: "Wittig Reaction",
+				drillQ: "A ketone reacts with a phosphorus ylide to produce an alkene and triphenylphosphine oxide. Which named reaction is this?",
+				drillE: "The Wittig reaction replaces carbonyl oxygen with an alkene carbon fragment from the ylide."
+			},
+			{
+				id: "electrophilic-aromatic-substitution",
+				name: "Electrophilic Aromatic Substitution",
+				category: "Aromaticity",
+				tag: "EAS",
+				tagline: "Aromatic rings substitute rather than add to preserve aromaticity.",
+				description: "Electrophilic aromatic substitution replaces an aromatic hydrogen with an electrophile. The ring first attacks the electrophile to form a resonance-stabilized sigma complex, then deprotonation restores aromaticity. Substituents control both reaction rate and directing position.",
+				syntax: "⚗ Ar-H + E⁺ → Ar-E + H⁺\nSteps: electrophilic attack → sigma complex → deprotonation",
+				switches: [
+					{ flag: "activators", desc: "Electron donors accelerate EAS and usually direct ortho/para." },
+					{ flag: "deactivators", desc: "Electron withdrawers slow EAS and often direct meta." },
+					{ flag: "halogens", desc: "Halogens deactivate but direct ortho/para due to resonance donation." }
+				],
+				examples: [
+					{ cmd: "benzene + Br2/FeBr3 → bromobenzene", desc: "Lewis acid generates a stronger brominating electrophile." },
+					{ cmd: "toluene + HNO3/H2SO4 → o/p nitrotoluene", desc: "The methyl group activates and directs ortho/para." }
+				],
+				tip: "Always identify whether the substituent donates or withdraws electrons before choosing major products.",
+				warn: "Aromatic rings avoid addition because addition would destroy aromatic stabilization.",
+				answer: "Electrophilic Aromatic Substitution",
+				drillQ: "Nitration of toluene gives mostly ortho and para products while preserving the benzene ring. What reaction family is involved?",
+				drillE: "EAS substitutes an aromatic hydrogen and restores aromaticity after formation of the sigma complex."
+			},
+			{
+				id: "carbonyl-reactivity",
+				name: "Carbonyl Reactivity",
+				category: "Functional Groups",
+				tag: "C=O",
+				tagline: "Polar C=O bonds make carbonyl carbons electrophilic.",
+				description: "Carbonyl groups are reactive because oxygen withdraws electron density from carbon, creating an electrophilic carbonyl carbon. Nucleophiles attack the carbonyl carbon, and the oxygen becomes an alkoxide or related intermediate. Aldehydes are usually more reactive than ketones due to less steric hindrance and less electron donation.",
+				syntax: "⚗ Nu:⁻ + R2C=O → R2C(O⁻)-Nu\nThen protonation or elimination depending on substrate",
+				switches: [
+					{ flag: "electrophile", desc: "The carbonyl carbon bears partial positive charge." },
+					{ flag: "aldehyde", desc: "Generally more reactive than ketones." },
+					{ flag: "ketone", desc: "Less reactive due to two alkyl groups donating electron density and adding steric bulk." }
+				],
+				examples: [
+					{ cmd: "NaBH4 + aldehyde → primary alcohol", desc: "Hydride adds to the carbonyl carbon." },
+					{ cmd: "HCN + ketone → cyanohydrin", desc: "Cyanide adds as a carbon nucleophile." }
+				],
+				tip: "Draw the resonance form with C⁺-O⁻ to remember where nucleophiles attack.",
+				warn: "Nucleophiles attack carbon, not oxygen, in typical carbonyl addition.",
+				answer: "Carbonyl Reactivity",
+				drillQ: "Why does a hydride reagent attack the carbon atom of an aldehyde rather than the oxygen atom?",
+				drillE: "The C=O bond is polarized toward oxygen, leaving the carbonyl carbon electrophilic."
+			},
+			{
+				id: "carboxylic-acid-derivatives",
+				name: "Carboxylic Acid Derivatives",
+				category: "Functional Groups",
+				tag: "ACYL",
+				tagline: "Acyl compounds react by nucleophilic acyl substitution.",
+				description: "Carboxylic acid derivatives contain an acyl group attached to a potential leaving group. Their reactions commonly proceed by nucleophilic addition to the carbonyl followed by elimination of the leaving group. Reactivity generally decreases from acid chlorides to anhydrides to esters to amides.",
+				syntax: "⚗ Nu: + R-C(=O)-LG → tetrahedral intermediate → R-C(=O)-Nu + LG⁻",
+				switches: [
+					{ flag: "acid chloride", desc: "Highly reactive because chloride is a good leaving group." },
+					{ flag: "ester", desc: "Moderate reactivity; alkoxide can leave under suitable conditions." },
+					{ flag: "amide", desc: "Least reactive because nitrogen donates strongly by resonance." }
+				],
+				examples: [
+					{ cmd: "acetyl chloride + methanol → methyl acetate", desc: "Alcohol attacks and chloride leaves." },
+					{ cmd: "ester + NaOH → carboxylate + alcohol", desc: "Saponification is base-promoted ester hydrolysis." }
+				],
+				tip: "Rank acyl derivatives by leaving group ability and resonance donation.",
+				warn: "Ketones and aldehydes undergo addition; acyl derivatives undergo addition-elimination.",
+				answer: "Carboxylic Acid Derivatives",
+				drillQ: "Which class of carbonyl compounds undergoes nucleophilic addition followed by leaving group elimination?",
+				drillE: "Carboxylic acid derivatives have an acyl carbonyl and a leaving group, enabling nucleophilic acyl substitution."
+			},
+			{
+				id: "alcohols",
+				name: "Alcohols",
+				category: "Functional Groups",
+				tag: "OH",
+				tagline: "Polar protic groups that can be oxidized, substituted, or eliminated.",
+				description: "Alcohols contain hydroxyl groups capable of hydrogen bonding, making small alcohols relatively polar and high boiling. The OH group is a poor leaving group unless protonated or converted to a sulfonate ester. Oxidation patterns depend on whether the alcohol is primary, secondary, or tertiary.",
+				syntax: "⚗ R-OH → substitution/elimination after activation\n1° alcohol → aldehyde or acid\n2° alcohol → ketone\n3° alcohol → resistant to oxidation",
+				switches: [
+					{ flag: "protonation", desc: "Turns OH into water, a much better leaving group." },
+					{ flag: "PCC", desc: "Oxidizes primary alcohols to aldehydes without overoxidation." },
+					{ flag: "Jones", desc: "Strong oxidation can take primary alcohols to carboxylic acids." }
+				],
+				examples: [
+					{ cmd: "1-propanol + PCC → propanal", desc: "Mild oxidation stops at the aldehyde." },
+					{ cmd: "2-butanol + Na2Cr2O7/H2SO4 → 2-butanone", desc: "Secondary alcohols oxidize to ketones." }
+				],
+				tip: "For substitution, first ask how OH was turned into a good leaving group.",
+				warn: "Tertiary alcohols cannot oxidize by normal methods because they lack a hydrogen on the carbinol carbon.",
+				answer: "Alcohols",
+				drillQ: "A primary alcohol is treated with PCC and forms an aldehyde rather than a carboxylic acid. Which functional group transformation occurred?",
+				drillE: "Primary alcohol oxidation can stop at aldehydes with mild oxidants such as PCC."
+			},
+			{
+				id: "r-s-configuration",
+				name: "R/S Configuration",
+				category: "Stereochemistry",
+				tag: "R/S",
+				tagline: "A priority system for naming chiral centers.",
+				description: "R/S configuration assigns absolute stereochemistry to tetrahedral stereocenters using Cahn-Ingold-Prelog priority rules. Priorities are based primarily on atomic number, then the arrangement is read with the lowest priority group pointing away. Clockwise order is R, while counterclockwise order is S.",
+				syntax: "⚗ Assign priorities 1-4 → orient group 4 away → trace 1→2→3\nClockwise = R\nCounterclockwise = S",
+				switches: [
+					{ flag: "atomic number", desc: "Higher atomic number receives higher priority." },
+					{ flag: "tie break", desc: "Move outward atom-by-atom until the first point of difference." },
+					{ flag: "lowest away", desc: "If group 4 points toward you, reverse the apparent result." }
+				],
+				examples: [
+					{ cmd: "Br > Cl > C > H", desc: "Priority follows atomic number." },
+					{ cmd: "OH-bearing stereocenter with H dashed back", desc: "Trace 1 to 2 to 3 directly when lowest priority is away." }
+				],
+				tip: "The most common exam trap is forgetting to reverse when the lowest priority group points forward.",
+				warn: "R does not mean clockwise in the drawing unless group 4 is oriented away.",
+				answer: "R/S Configuration",
+				drillQ: "After assigning priorities at a stereocenter, the 1→2→3 path is clockwise with the lowest-priority group pointing away. What configuration is assigned?",
+				drillE: "Clockwise with group 4 away is R; counterclockwise with group 4 away is S."
+			},
+			{
+				id: "e-z-alkenes",
+				name: "E/Z Alkene Geometry",
+				category: "Stereochemistry",
+				tag: "E/Z",
+				tagline: "A priority-based system for substituted alkene geometry.",
+				description: "E/Z nomenclature describes alkene stereochemistry when each double-bond carbon has two different substituents. Assign priority on each alkene carbon using Cahn-Ingold-Prelog rules. If the higher-priority groups are on the same side, the alkene is Z; if opposite, it is E.",
+				syntax: "⚗ Assign priority on each alkene carbon\nSame side = Z\nOpposite sides = E",
+				switches: [
+					{ flag: "Z", desc: "From zusammen, meaning together; high-priority groups are same side." },
+					{ flag: "E", desc: "From entgegen, meaning opposite; high-priority groups are across." },
+					{ flag: "CIP", desc: "Priorities use atomic number, not size or alphabet." }
+				],
+				examples: [
+					{ cmd: "trans-2-butene = E-2-butene", desc: "The higher-priority methyl groups are opposite." },
+					{ cmd: "cis-2-butene = Z-2-butene", desc: "The higher-priority methyl groups are together." }
+				],
+				tip: "Use E/Z for alkenes where cis/trans is ambiguous or impossible.",
+				warn: "Do not assign E/Z if either alkene carbon has two identical substituents.",
+				answer: "E/Z Alkene Geometry",
+				drillQ: "An alkene has the highest-priority substituents on opposite sides of the double bond. Which descriptor applies?",
+				drillE: "Opposite high-priority groups define E geometry."
+			},
+			{
+				id: "chair-conformations",
+				name: "Chair Conformations",
+				category: "Stereochemistry",
+				tag: "CHAIR",
+				tagline: "Cyclohexane stability depends on axial and equatorial positions.",
+				description: "Cyclohexane adopts chair conformations to minimize angle strain and torsional strain. Substituents in equatorial positions are usually more stable because they avoid 1,3-diaxial interactions. Ring flips exchange axial and equatorial positions while preserving up/down stereochemistry.",
+				syntax: "⚗ chair flip: axial ⇄ equatorial\nUp stays up; down stays down\nBulky groups prefer equatorial",
+				switches: [
+					{ flag: "axial", desc: "Vertical bonds that can create 1,3-diaxial interactions." },
+					{ flag: "equatorial", desc: "Outward-pointing bonds that are usually less hindered." },
+					{ flag: "ring flip", desc: "Converts every axial bond to equatorial and every equatorial bond to axial." }
+				],
+				examples: [
+					{ cmd: "methylcyclohexane", desc: "The equatorial methyl chair is more stable than the axial methyl chair." },
+					{ cmd: "tert-butylcyclohexane", desc: "The tert-butyl group strongly locks equatorial preference." }
+				],
+				tip: "For disubstituted cyclohexanes, compare chairs by counting large groups in equatorial positions.",
+				warn: "A ring flip does not convert cis to trans; it only changes axial/equatorial positions.",
+				answer: "Chair Conformations",
+				drillQ: "A methyl group on cyclohexane is more stable when equatorial than axial. Which destabilizing interaction is avoided?",
+				drillE: "Equatorial substituents avoid 1,3-diaxial interactions that destabilize axial groups."
+			},
+			{
+				id: "retrosynthesis",
+				name: "Retrosynthesis",
+				category: "Synthesis",
+				tag: "RETRO",
+				tagline: "Planning synthesis by disconnecting target molecules backward.",
+				description: "Retrosynthesis works backward from a target molecule to simpler starting materials. Strategic bond disconnections reveal reactions that could form key bonds in the forward direction. Good retrosynthetic planning recognizes functional group interconversions, carbon skeleton construction, and chemoselectivity.",
+				syntax: "⚗ target molecule ⇒ simpler precursor(s)\nDisconnection: break a bond that a known reaction can form\nForward synthesis: precursor(s) → target",
+				switches: [
+					{ flag: "synthon", desc: "An idealized fragment representing polarity or reactivity." },
+					{ flag: "FGI", desc: "Functional group interconversion changes one functional group into another." },
+					{ flag: "disconnection", desc: "A strategic imaginary bond break used to identify precursors." }
+				],
+				examples: [
+					{ cmd: "tertiary alcohol ⇒ ketone + Grignard reagent", desc: "A C-C bond to the carbinol carbon can be made by Grignard addition." },
+					{ cmd: "alkene target ⇒ carbonyl + Wittig ylide", desc: "A C=C can often be traced back to a Wittig reaction." }
+				],
+				tip: "Ask: what reliable reaction makes this bond or functional group?",
+				warn: "A plausible disconnection is not enough; the forward reagents must tolerate all functional groups present.",
+				answer: "Retrosynthesis",
+				drillQ: "A target tertiary alcohol is disconnected into a ketone and an organomagnesium reagent. What planning approach is being used?",
+				drillE: "Retrosynthesis analyzes the target backward to identify simpler precursors and forward reactions."
+			}
+		];
+
+		const commands = {
+			help: [
+				"Supported Lab Bench inputs:",
+				"  sn2, sn1, e2, e1",
+				"  hydroboration, oxymercuration, ozonolysis",
+				"  diels-alder, aldol, grignard, wittig",
+				"  eas, carbonyl, stereochemistry, chair, rank",
+				"Try: grignard + formaldehyde"
+			],
+			sn2: [
+				"SN2 profile: strong nucleophile + methyl/primary substrate + polar aprotic solvent.",
+				"Output: substitution with backside attack and inversion of configuration."
+			],
+			sn1: [
+				"SN1 profile: stable carbocation + weak nucleophile + polar protic solvent.",
+				"Output: substitution with racemization possible; rearrangements possible."
+			],
+			e2: [
+				"E2 profile: strong base removes beta H as leaving group departs.",
+				"Required geometry: anti-periplanar H and leaving group."
+			],
+			e1: [
+				"E1 profile: carbocation first, then deprotonation.",
+				"Heat pushes SN1/E1 conditions toward alkene formation."
+			],
+			hydroboration: [
+				"Hydroboration-oxidation simulation:",
+				"alkene + 1) BH3·THF 2) H2O2, OH⁻ → anti-Markovnikov alcohol",
+				"Stereochemistry: syn addition; rearrangements: no."
+			],
+			oxymercuration: [
+				"Oxymercuration-demercuration simulation:",
+				"alkene + 1) Hg(OAc)2, H2O 2) NaBH4 → Markovnikov alcohol",
+				"Rearrangements: no free carbocation, so no shifts."
+			],
+			ozonolysis: [
+				"Ozonolysis simulation:",
+				"Replace each C of C=C with C=O after cleavage.",
+				"Reductive workup preserves aldehydes; oxidative workup can make acids."
+			],
+			"diels-alder": [
+				"Diels-Alder simulation:",
+				"conjugated diene + dienophile → cyclohexene",
+				"Check: diene must be s-cis; electron-poor dienophile accelerates."
+			],
+			aldol: [
+				"Aldol simulation:",
+				"enolate + aldehyde/ketone → beta-hydroxy carbonyl",
+				"Heat or acid/base can dehydrate to alpha,beta-unsaturated carbonyl."
+			],
+			grignard: [
+				"Grignard simulation:",
+				"R-MgX + carbonyl → alkoxide; H3O⁺ → alcohol",
+				"Moisture warning: acidic protons quench Grignard reagents."
+			],
+			"grignard + formaldehyde": [
+				"Reaction output:",
+				"R-MgX + H2C=O, then H3O⁺ → R-CH2OH",
+				"Product class: primary alcohol with one added carbon."
+			],
+			wittig: [
+				"Wittig simulation:",
+				"aldehyde/ketone + Ph3P=CR2 → alkene + Ph3P=O",
+				"Retrosynthesis hint: cut the alkene back to carbonyl + ylide."
+			],
+			eas: [
+				"EAS simulation:",
+				"Ar-H + E⁺ → sigma complex → Ar-E",
+				"Directing logic: donors usually ortho/para; withdrawers usually meta; halogens are deactivating ortho/para directors."
+			],
+			carbonyl: [
+				"Carbonyl map:",
+				"C=O is polarized toward O, so nucleophiles attack carbon.",
+				"Aldehydes usually react faster than ketones."
+			],
+			stereochemistry: [
+				"Stereochemistry console:",
+				"R/S: assign priorities, put group 4 away, trace 1→2→3.",
+				"E/Z: same side high priorities = Z; opposite = E."
+			],
+			chair: [
+				"Chair conformation check:",
+				"Bulky substituents prefer equatorial positions.",
+				"Ring flips exchange axial/equatorial but preserve up/down."
+			],
+			rank: [
+				"Acyl derivative reactivity rank:",
+				"acid chloride > anhydride > ester ≈ carboxylic acid > amide",
+				"Reason: leaving group ability and resonance donation."
+			]
+		};
+
+		const itemList = document.getElementById("itemList");
+		const reference = document.getElementById("reference");
+		const search = document.getElementById("search");
+		let selectedId = entries[0].id;
+
+		function groupEntries(list) {
+			return list.reduce((acc, entry) => {
+				if (!acc[entry.category]) acc[entry.category] = [];
+				acc[entry.category].push(entry);
+				return acc;
+			}, {});
+		}
+
+		function renderList() {
+			const q = search.value.trim().toLowerCase();
+			const filtered = entries.filter(e =>
+				[e.name, e.category, e.tagline, e.description, e.tag].join(" ").toLowerCase().includes(q)
+			);
+			const grouped = groupEntries(filtered);
+			itemList.innerHTML = "";
+			Object.keys(grouped).forEach(category => {
+				const cat = document.createElement("div");
+				cat.className = "category";
+				cat.textContent = "▸ " + category + " ──";
+				itemList.appendChild(cat);
+				grouped[category].forEach(entry => {
+					const item = document.createElement("div");
+					item.className = "item" + (entry.id === selectedId ? " active" : "");
+					item.innerHTML = `<span class="item-name">${entry.name}</span><span class="tag">${entry.tag}</span>`;
+					item.addEventListener("click", () => {
+						selectedId = entry.id;
+						renderReference();
+						renderList();
+					});
+					itemList.appendChild(item);
+				});
+			});
+		}
+
+		function renderReference() {
+			const e = entries.find(x => x.id === selectedId) || entries[0];
+			reference.innerHTML = `
+				<h1 class="ref-name">${e.name}</h1>
+				<div class="ref-tagline">${e.tagline}</div>
+				<div class="ref-badge">${e.category} // ${e.tag}</div>
+				<h3>▸ Description</h3>
+				<div class="ref-description">${e.description}</div>
+				<h3>▸ Structure / Pattern</h3>
+				<div class="syntax-box">${e.syntax}</div>
+				<h3>▸ Components</h3>
+				<div class="switches">
+					${e.switches.map(s => `<div class="switch"><b>${s.flag}</b><br>${s.desc}</div>`).join("")}
+				</div>
+				<h3>▸ Examples</h3>
+				<div class="examples">
+					${e.examples.map(ex => `<div class="example"><code>⚗ ${ex.cmd}</code><span>${ex.desc}</span></div>`).join("")}
+				</div>
+				${e.tip ? `<div class="tip"><b>EXAM TIP // </b>${e.tip}</div>` : ""}
+				${e.warn ? `<div class="warn"><b>⚠ CAUTION // </b>${e.warn}</div>` : ""}
+			`;
+		}
+
+		search.addEventListener("input", renderList);
+
+		document.addEventListener("keydown", e => {
+			if ((e.ctrlKey && e.key.toLowerCase() === "k") || e.key === "/") {
+				if (document.activeElement !== document.getElementById("labInput")) {
+					e.preventDefault();
+					search.focus();
+				}
+			}
+		});
+
+		document.querySelectorAll(".tab").forEach(tab => {
+			tab.addEventListener("click", () => {
+				document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+				tab.classList.add("active");
+				document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+				document.getElementById("panel-" + tab.dataset.panel).classList.add("active");
+				if (tab.dataset.panel === "interactive") document.getElementById("labInput").focus();
+			});
+		});
+
+		const output = document.getElementById("output");
+		const labInput = document.getElementById("labInput");
+		const labPanel = document.getElementById("labPanel");
+		const clearLab = document.getElementById("clearLab");
+		let history = [];
+		let historyIndex = 0;
+
+		function addLine(type, text) {
+			const line = document.createElement("div");
+			line.className = "line " + type;
+			line.textContent = text;
+			output.appendChild(line);
+			output.scrollTop = output.scrollHeight;
+		}
+
+		function bootLab() {
+			output.innerHTML = "";
+			addLine("info", "Lab session initialized.");
+			addLine("hint", "⚗ 18 reactions and concepts loaded across 5 organic chemistry zones.");
+			addLine("out", "Type a reaction, mechanism, or reagent set to simulate an exam-style result.");
+			addLine("out", "Try: hydroboration, grignard + formaldehyde, diels-alder, rank");
+			addLine("hint", "Type `help` to see supported entries.");
+		}
+
+		function processInput(raw) {
+			const input = raw.trim();
+			if (!input) return;
+			addLine("cmd", "⚗> " + input);
+			history.push(input);
+			historyIndex = history.length;
+			const key = input.toLowerCase();
+			const result = commands[key];
+			if (result) {
+				result.forEach((line, idx) => addLine(idx === 0 ? "info" : "out", line));
+			} else {
+				const found = entries.find(e => e.name.toLowerCase().includes(key) || e.id.includes(key));
+				if (found) {
+					addLine("info", found.name + " // " + found.category);
+					addLine("out", found.tagline);
+					addLine("out", found.syntax.replace(/\n/g, " | "));
+				} else {
+					addLine("err", "No reaction match found for `" + input + "`.");
+					addLine("hint", "Try `help`, `sn2`, `ozonolysis`, `wittig`, or `stereochemistry`.");
+				}
+			}
+		}
+
+		labInput.addEventListener("keydown", e => {
+			if (e.key === "Enter") {
+				processInput(labInput.value);
+				labInput.value = "";
+			} else if (e.key === "ArrowUp") {
+				e.preventDefault();
+				if (history.length) {
+					historyIndex = Math.max(0, historyIndex - 1);
+					labInput.value = history[historyIndex] || "";
+				}
+			} else if (e.key === "ArrowDown") {
+				e.preventDefault();
+				if (history.length) {
+					historyIndex = Math.min(history.length, historyIndex + 1);
+					labInput.value = history[historyIndex] || "";
+				}
+			}
+		});
+
+		labPanel.addEventListener("click", () => labInput.focus());
+		clearLab.addEventListener("click", bootLab);
+
+		let deck = [];
+		let current = 0;
+		let correct = 0;
+		let missed = 0;
+		let revealed = false;
+
+		const progress = document.getElementById("progress");
+		const correctEl = document.getElementById("correct");
+		const missedEl = document.getElementById("missed");
+		const drillCat = document.getElementById("drillCat");
+		const drillQ = document.getElementById("drillQ");
+		const drillA = document.getElementById("drillA");
+		const drillE = document.getElementById("drillE");
+		const revealBtn = document.getElementById("revealBtn");
+		const gotBtn = document.getElementById("gotBtn");
+		const missBtn = document.getElementById("missBtn");
+		const restartBtn = document.getElementById("restartBtn");
+
+		function shuffle(array) {
+			return array.map(value => ({ value, sort: Math.random() }))
+				.sort((a, b) => a.sort - b.sort)
+				.map(({ value }) => value);
+		}
+
+		function startDrill() {
+			deck = shuffle(entries);
+			current = 0;
+			correct = 0;
+			missed = 0;
+			revealed = false;
+			renderDrill();
+		}
+
+		function renderDrill() {
+			correctEl.textContent = correct + " correct";
+			missedEl.textContent = missed + " missed";
+			if (current >= deck.length) {
+				const total = correct + missed;
+				const pct = total ? Math.round((correct / total) * 100) : 0;
+				progress.textContent = "Complete";
+				drillCat.textContent = "Session Complete";
+				drillQ.textContent = `Total: ${total} · Correct: ${correct} · Missed: ${missed} · Score: ${pct}%`;
+				drillA.style.display = "block";
+				drillA.textContent = pct >= 80 ? "Strong yield." : "Run another synthesis.";
+				drillE.style.display = "block";
+				drillE.textContent = "Restart to reshuffle the deck and reinforce mechanisms, regiochemistry, and stereochemical outcomes.";
+				revealBtn.style.display = "none";
+				gotBtn.style.display = "none";
+				missBtn.style.display = "none";
+				return;
+			}
+
+			const card = deck[current];
+			progress.textContent = `Card ${current + 1} / ${deck.length}`;
+			drillCat.textContent = card.category + " // " + card.tag;
+			drillQ.textContent = card.drillQ;
+			drillA.textContent = card.answer;
+			drillE.textContent = card.drillE;
+			drillA.style.display = "none";
+			drillE.style.display = "none";
+			revealBtn.style.display = "inline-block";
+			gotBtn.style.display = "none";
+			missBtn.style.display = "none";
+			revealed = false;
+		}
+
+		function revealCard() {
+			revealed = true;
+			drillA.style.display = "block";
+			drillE.style.display = "block";
+			revealBtn.style.display = "none";
+			gotBtn.style.display = "inline-block";
+			missBtn.style.display = "inline-block";
+		}
+
+		revealBtn.addEventListener("click", revealCard);
+		gotBtn.addEventListener("click", () => {
+			if (revealed) {
+				correct++;
+				current++;
+				renderDrill();
+			}
+		});
+		missBtn.addEventListener("click", () => {
+			if (revealed) {
+				missed++;
+				current++;
+				renderDrill();
+			}
+		});
+		restartBtn.addEventListener("click", startDrill);
+
+		renderList();
+		renderReference();
+		bootLab();
+		startDrill();
+	</script>
+</body>
+</html>
